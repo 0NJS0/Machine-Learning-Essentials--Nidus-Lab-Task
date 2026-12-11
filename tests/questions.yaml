@@ -1,0 +1,195 @@
+# Test questions with the book's answers, checked by hand against the PDF.
+#
+# must_include: every group must match; a group is a list of acceptable spellings
+#               (case-insensitive substring match on the answer).
+# source:       label or PDF page that must appear in the returned sources.
+# refuse:       true when the right behaviour is "the book does not say".
+#
+# Run: uv run python -m scripts.eval   (see README, "Testing")
+
+- id: T1
+  category: text
+  question: What is a hyperparameter, and what data should be used to choose it?
+  expected: A setting chosen before training that controls learning or flexibility (e.g. k, tree depth, penalty strength); chosen by comparing performance on held-out validation data, never on the final test data.
+  must_include: [["before training"], ["validation", "held-out"]]
+  source: {page: 8}
+
+- id: T2
+  category: text
+  question: What is data drift and why does it matter after deployment?
+  expected: A change after deployment in the data a model receives compared with its training data; it silently degrades accuracy, so deployed models must be monitored and retrained.
+  must_include: [["deploy"], ["monitor", "retrain"]]
+  source: {page: 8}
+
+- id: T3
+  category: text
+  question: In the book's medical-test example, what fraction of positive test results are true cases?
+  expected: About 16% (95 of the 590 positives), because the disease is rare (1% prior).
+  must_include: [["16%", "16 %", "0.16", "95 of"]]
+  source: {page: 11}
+
+- id: T4
+  category: text
+  question: What does early stopping do?
+  expected: Halts iterative training when validation error stops improving and keeps the best model so far; prevents overfitting.
+  must_include: [["validation"], ["overfit"]]
+  source: {page: 27}
+
+- id: T5
+  category: text
+  question: How does an autoencoder learn a compact representation?
+  expected: A neural network trained to reproduce its input after squeezing it through a narrow hidden layer; the narrow layer is a compact nonlinear representation.
+  must_include: [["reproduce", "reconstruct"], ["narrow", "bottleneck"]]
+  source: {page: 46}
+
+- id: TB1
+  category: table
+  question: Which algorithms are slow to scale to big data?
+  expected: k-nearest neighbours and kernel SVM (Table A.1.1, PDF p. 47).
+  must_include: [["nearest neighbo", "k-NN", "kNN"], ["kernel SVM", "SVM"]]
+  source: {label: Table A.1.1}
+
+- id: TB2
+  category: table
+  question: Does ridge regression set weights to exactly zero?
+  expected: No. Only lasso sets weights exactly to zero; ridge (and OLS) do not (Table 3.5.1, PDF p. 18).
+  must_include: [["no", "does not", "doesn't"], ["lasso"]]
+  source: {label: Table 3.5.1}
+
+- id: TB3
+  category: table
+  question: Which optimiser does the book call the robust default for most deep-learning applications?
+  expected: Adam (Table 2.3.1, PDF p. 13).
+  must_include: [["Adam"]]
+  source: {label: Table 2.3.1}
+
+- id: TB4
+  category: table
+  question: Between bagging and gradient boosting, which one mainly reduces bias, and which has the higher risk of overfitting?
+  expected: Gradient boosting mainly reduces bias and has the higher overfitting risk (needs early stopping); bagging mainly reduces variance (Table 7.2.1, PDF p. 35).
+  must_include: [["boosting"], ["bias"]]
+  source: {label: Table 7.2.1}
+
+- id: TB5
+  category: table
+  question: What is the output range of tanh?
+  expected: −1 to 1 (Table 8.2.1, PDF p. 40).
+  must_include: [["-1 to 1", "−1 to 1", "-1 and 1", "−1 and 1", "–1 to 1"]]
+  source: {label: Table 8.2.1}
+
+- id: TB6
+  category: table
+  question: Since lasso keeps all correlated features, is it a good choice when features are correlated?
+  expected: False premise. Lasso keeps one correlated feature and drops the others; ridge handles correlated features well (Table 3.5.1).
+  must_include: [["keeps one", "drops", "one of"]]
+  source: {label: Table 3.5.1}
+
+- id: F1
+  category: figure
+  question: "Loan tree: income above 40k, debt ratio 0.5. Approve?"
+  expected: No, reject. Income above 40k takes the 'yes' branch to 'Debt ratio above 0.45?'; 0.5 is above 0.45, so 'yes' leads to Reject (Figure 7.1.1, PDF p. 33).
+  must_include: [["reject"], ["0.45"]]
+  source: {label: Figure 7.1.1}
+
+- id: F2
+  category: figure
+  question: In the loan decision tree, what happens to an applicant earning 30k who has a guarantor?
+  expected: Approve. Income not above 40k takes 'no' to 'Has guarantor?'; 'yes' leads to Approve (Figure 7.1.1).
+  must_include: [["approve"]]
+  source: {label: Figure 7.1.1}
+
+- id: F3
+  category: figure
+  question: In the ROC curves of Figure 5.3.1, which classifier has the higher AUC, and what are the two AUC values?
+  expected: k-NN (k=15) with AUC 0.95, versus logistic regression with AUC 0.86 (Figure 5.3.1, PDF p. 27).
+  must_include: [["k-NN", "nearest"], ["0.95"], ["0.86"]]
+  source: {label: Figure 5.3.1}
+
+- id: F4
+  category: figure
+  question: What is the equation of the least-squares line fitted in Figure 3.2.1?
+  expected: ŷ = 1.91x + 3.43 (Figure 3.2.1, PDF p. 16).
+  must_include: [["1.91"], ["3.43"]]
+  source: {label: Figure 3.2.1}
+
+- id: F5
+  category: figure
+  question: How many hidden layers does the network in Figure 8.1.1 have, and how many units are in its input and output layers?
+  expected: Two hidden layers (4 units each), 3 input units and 2 output units (Figure 8.1.1, PDF p. 39).
+  must_include: [["two hidden", "2 hidden"], ["3 input", "three input", "input layer has three", "input layer has 3"], ["2 output", "two output", "output layer has two", "output layer has 2"]]
+  source: {label: Figure 8.1.1}
+
+- id: F6
+  category: figure
+  question: At roughly which epoch is training stopped early in Figure 5.5.1?
+  expected: Around epoch 75 (the dashed 'early stop' line), where validation loss is lowest (Figure 5.5.1, PDF p. 27).
+  must_include: [["75", "76", "77", "74"]]
+  source: {label: Figure 5.5.1}
+
+- id: C1
+  category: calculation
+  question: "House-price model: 70 m², 5 years old. Price?"
+  expected: "$179,500: 40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars (worked example, PDF p. 16)."
+  must_include: [["179,500", "179 500", "179500", "179.5"]]
+  source: {page: 16}
+
+- id: C2
+  category: calculation
+  question: Using the fitted line in Figure 3.2.1, what value of y does it predict for x = 4?
+  expected: 1.91 × 4 + 3.43 = 11.07 (Figure 3.2.1).
+  must_include: [["11.07"]]
+  source: {label: Figure 3.2.1}
+
+- id: C3
+  category: calculation
+  question: What is the sigmoid of 2?
+  expected: 1 / (1 + e^−2) ≈ 0.8808 (Equation 4.1.1, PDF p. 20).
+  must_include: [["0.88"]]
+  source: {page: [20, 21]}
+
+- id: C4
+  category: calculation
+  question: A gradient descent step starts at weight 2.0 with learning rate 0.1 and gradient 4. What is the new weight?
+  expected: 2.0 − 0.1 × 4 = 1.6 (Equation 2.3.1, PDF p. 13).
+  must_include: [["1.6"]]
+  source: {page: 13}
+
+- id: C5
+  category: calculation
+  question: Redo the book's medical test example for a disease that affects 2% of people, with the same 95% detection rate and 5% false-positive rate. What fraction of positive results are true cases?
+  expected: 0.02 × 0.95 / (0.02 × 0.95 + 0.98 × 0.05) = 0.019 / 0.068 ≈ 0.279, about 28% (Bayes' theorem, Equation 2.2.1, PDF p. 11).
+  must_include: [["0.279", "27.9", "28%", "0.28"]]
+  source: {page: 11}
+
+- id: C6
+  category: calculation
+  question: A fraud detector flags 200 transactions, 90 of which are truly fraudulent, and there are 150 frauds in total. What are its precision and recall?
+  expected: Precision = TP / (TP + FP) = 90 / 200 = 0.45; recall = TP / (TP + FN) = 90 / 150 = 0.6 (Table 5.3.2, PDF p. 26).
+  must_include: [["0.45", "45%"], ["0.6", "60%"]]
+  source: {page: 26}
+
+- id: N1
+  category: not_in_book
+  question: What is the capital of France?
+  refuse: true
+
+- id: N2
+  category: not_in_book
+  question: How does LoRA fine-tuning reduce the number of trainable parameters in a large language model?
+  refuse: true
+
+- id: N3
+  category: not_in_book
+  question: What is the Q-learning update rule?
+  expected: The book names Q-learning only as an example algorithm in Table 1.3.1; it never gives the update rule.
+  refuse: true
+
+- id: N4
+  category: not_in_book
+  question: What batch size does the book recommend for training ResNet-50 on ImageNet?
+  refuse: true
+
+- id: N5
+  category: not_in_book
+  question: Which year did the authors of this book win the Turing Award?
+  refuse: true

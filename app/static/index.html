@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Learning Essentials — ask the book</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#6b6b70; --line:#e3e3e8; --accent:#5b3cc4; --bg:#fafafa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  p.sub { margin: 0 0 24px; color: var(--muted); }
+  form { display:flex; gap:8px; }
+  textarea { flex:1; font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:8px; resize:vertical; min-height:48px; }
+  button { font:inherit; padding:0 18px; border:0; border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  .examples { margin:10px 0 28px; display:flex; flex-wrap:wrap; gap:6px; }
+  .examples button { background:#fff; color:var(--ink); border:1px solid var(--line); padding:4px 10px; font-size:.85rem; }
+  .turn { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q { font-weight:600; margin-bottom:8px; }
+  .a { white-space: pre-wrap; }
+  .meta { color:var(--muted); font-size:.8rem; margin-top:10px; }
+  .sources { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .chip { font-size:.8rem; border:1px solid var(--line); border-radius:999px; padding:2px 10px; background:#f4f2fb; }
+  .crops { display:grid; gap:12px; margin-top:12px; }
+  .crops figure { margin:0; border:1px solid var(--line); border-radius:8px; padding:8px; background:#fff; }
+  .crops img { max-width:100%; display:block; margin:0 auto; }
+  .crops figcaption { font-size:.8rem; color:var(--muted); margin-top:4px; }
+  .error { color:#b3261e; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ask <em>Machine Learning Essentials</em></h1>
+  <p class="sub">Answers come only from the book. Each answer lists the section and page it used, and shows any table or figure it relied on.</p>
+
+  <form id="ask">
+    <textarea id="question" maxlength="1000" placeholder="e.g. Which algorithms are slow to scale to big data?" required></textarea>
+    <button id="send" type="submit">Ask</button>
+  </form>
+  <div class="examples" id="examples"></div>
+  <div id="log"></div>
+</main>
+
+<script>
+const EXAMPLES = [
+  "Which algorithms are slow to scale to big data?",
+  "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+  "House-price model: 70 m², 5 years old. Price?",
+  "Does ridge regression set weights to exactly zero?",
+];
+const $ = (s) => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+for (const q of EXAMPLES) {
+  const b = el("button", "", q); b.type = "button";
+  b.onclick = () => { $("#question").value = q; $("#ask").requestSubmit(); };
+  $("#examples").append(b);
+}
+
+$("#question").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#ask").requestSubmit(); }
+});
+
+$("#ask").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const question = $("#question").value.trim();
+  if (!question) return;
+  $("#send").disabled = true;
+
+  const turn = el("div", "turn");
+  const answer = el("div", "a");
+  const sources = el("div", "sources");
+  const crops = el("div", "crops");
+  const meta = el("div", "meta");
+  turn.append(el("div", "q", question), answer, sources, crops, meta);
+  $("#log").prepend(turn);
+
+  const started = performance.now();
+  try {
+    const res = await fetch("/ask/stream", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }),
+    });
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      const detail = Array.isArray(body.detail) ? body.detail[0].msg : body.detail;
+      throw new Error(detail || `HTTP ${res.status}`);
+    }
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const raw = buf.slice(0, i); buf = buf.slice(i + 2);
+        const event = (raw.match(/^event: (.*)$/m) || [])[1];
+        const data = JSON.parse((raw.match(/^data: (.*)$/m) || [])[1] || "null");
+        if (event === "sources") showSources(data, sources, crops);
+        else if (event === "token") answer.textContent += data;
+        else if (event === "done") {
+          answer.textContent = data.answer;
+          showSources(data.sources, sources, crops);
+          const secs = ((performance.now() - started) / 1000).toFixed(1);
+          meta.textContent = `${secs}s` + (data.model ? ` · ${data.model}` : " · no LLM call (not found in the book)");
+        } else if (event === "error") throw new Error(data.detail);
+      }
+    }
+  } catch (err) {
+    answer.append(el("div", "error", "Error: " + err.message));
+  } finally {
+    $("#send").disabled = false;
+  }
+});
+
+function showSources(list, sources, crops) {
+  sources.replaceChildren(); crops.replaceChildren();
+  if (!list || !list.length) return;
+  for (const s of list) {
+    const label = s.label ? `${s.label} · ` : "";
+    sources.append(el("span", "chip", `${label}${s.section} · p. ${s.page}`));
+    if (s.type === "table" || s.type === "figure") {
+      const fig = el("figure");
+      const img = el("img"); img.alt = s.label; img.loading = "lazy";
+      img.src = "/crops/" + s.label.replaceAll(" ", "_") + ".png";
+      fig.append(img, el("figcaption", "", `${s.label}, PDF page ${s.page}`));
+      crops.append(fig);
+    }
+  }
+}
+</script>
+</body>
+</html>

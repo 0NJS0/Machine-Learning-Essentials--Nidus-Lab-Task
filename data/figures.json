@@ -1,0 +1,272 @@
+[
+  {
+    "label": "Figure 1.5.1",
+    "page": 8,
+    "section": "1.5 The Machine Learning Workflow",
+    "caption": "Figure 1.5.1. The iterative machine learning workflow. The test set is used only once, after all tuning is complete.",
+    "bbox": [
+      105.2,
+      88.1,
+      391.6,
+      173.3
+    ],
+    "inner_text": "Define · Collect & · Engineer · Train · problem · clean data · features · model · new data · Tune hyper- · Deploy & · Final test · Evaluate on · parameters · monitor · set check · validation set",
+    "description": "The image displays a flowchart diagram representing an iterative machine learning workflow. The diagram consists of rectangular boxes arranged in two horizontal rows, connected by arrows indicating the process flow.\n\n**Nodes (Boxes):**\nThere are eight boxes in total. Seven have a light blue background, and one has a light orange background.\n- Top row, left to right:\n    1. \"Define problem\"\n    2. \"Collect & clean data\"\n    3. \"Engineer features\"\n    4. \"Train model\"\n- Bottom row, right to left:\n    5. \"Evaluate on validation set\"\n    6. \"Tune hyper-parameters\"\n    7. \"Final test set check\"\n    8. \"Deploy & monitor\" (This box has an orange border and light orange fill, distinct from the others).\n\n**Edges (Arrows and Connections):**\n- A solid blue arrow points from \"Define problem\" to \"Collect & clean data\".\n- A solid blue arrow points from \"Collect & clean data\" to \"Engineer features\".\n- A solid blue arrow points from \"Engineer features\" to \"Train model\".\n- A solid blue arrow points downward from \"Train model\" to \"Evaluate on validation set\".\n- A solid blue arrow points from \"Evaluate on validation set\" to \"Tune hyper-parameters\".\n- A solid blue arrow points from \"Tune hyper-parameters\" to \"Final test set check\".\n- A solid blue arrow points from \"Final test set check\" to \"Deploy & monitor\".\n- A curved solid blue arrow points from \"Tune hyper-parameters\" upward and back to \"Train model\", creating a feedback loop.\n- A dashed orange arrow points from \"Deploy & monitor\" upward to \"Collect & clean data\". The text \"new data\" is written in orange next to this dashed arrow.\n\n**Layout:**\nThe primary flow moves left to right across the top row, then down to the bottom right, and moves right to left across the bottom row, ending at \"Deploy & monitor\" on the bottom left.",
+    "reviewed": false
+  },
+  {
+    "label": "Figure 2.2.1",
+    "page": 12,
+    "section": "2.2 Probability and Uncertainty",
+    "caption": "Figure 2.2.1. Left: Gaussian curves with different means and spreads. Right: contours of a twodimensional Gaussian with strongly correlated features.",
+    "bbox": [
+      63.0,
+      143.1,
+      433.9,
+      320.2
+    ],
+    "inner_text": "Bivariate Gaussian, ρ = 0.7 · Univariate Gaussian densities · 3 · μ = 0, σ = 1 · μ = 0, σ = 2 · 0.5 · 2 · μ = 2, σ = 0.7 · 0.4 · 1 · 0.3 · 0 · x2 · 0.2 · −1 · 0.1 · −2 · 0.0 · −3 · −6 · −4 · −2 · 0 · 2 · 4 · 6 · −2 · 0 · 2 · x · x1",
+    "description": "The image contains two side-by-side plots.\n\n**Left Plot: Univariate Gaussian densities**\n*   **Title:** \"Univariate Gaussian densities\"\n*   **X-axis:** Labeled \"x\", with tick marks at -6, -4, -2, 0, 2, 4, 6.\n*   **Y-axis:** Numeric tick marks at 0.0, 0.1, 0.2, 0.3, 0.4, 0.5.\n*   **Legend:**\n    *   Blue line: $\\mu = 0, \\sigma = 1$\n    *   Orange line: $\\mu = 0, \\sigma = 2$\n    *   Green line: $\\mu = 2, \\sigma = 0.7$\n*   **Curves:**\n    *   The **blue curve** is centered at x = 0 and peaks at a y-value of approximately 0.4.\n    *   The **orange curve** is centered at x = 0 and peaks at a y-value of approximately 0.2. It is wider and flatter than the blue curve.\n    *   The **green curve** is centered at x = 2. It is the narrowest curve and has the highest peak, reaching a y-value above 0.5 (approximately 0.57).\n\n**Right Plot: Bivariate Gaussian, $\\rho = 0.7$**\n*   **Title:** \"Bivariate Gaussian, $\\rho = 0.7$\"\n*   **X-axis:** Labeled \"$x_1$\", with tick marks at -2, 0, 2.\n*   **Y-axis:** Labeled \"$x_2$\", with tick marks at -3, -2, -1, 0, 1, 2, 3.\n*   **Visual Content:** A contour plot showing concentric ellipses. The center of the ellipses is at the origin (0, 0), indicated by the darkest blue region. The ellipses are tilted diagonally from the bottom-left to the top-right. The color fades from dark blue in the center to light blue and white at the edges.",
+    "reviewed": false
+  },
+  {
+    "label": "Figure 2.3.1",
+    "page": 13,
+    "section": "2.3 Optimisation",
+    "caption": "Figure 2.3.1. Gradient descent on a long, narrow valley. A modest learning rate (left) converges smoothly to the minimum (star); a large one (right) zig-zags across the valley.",
+    "bbox": [
+      86.3,
+      209.6,
+      424.9,
+      387.2
+    ],
+    "inner_text": "Learning rate η = 0.1 · Learning rate η = 0.6 · 3 · 3 · 2 · 2 · 1 · 1 · 0 · 0 · w2 · w2 · −1 · −1 · −2 · −2 · −3 · −3 · −3 · −2 · −1 · 0 · 1 · 2 · 3 · −3 · −2 · −1 · 0 · 1 · 2 · 3 · w1 · w1",
+    "description": "The image displays two side-by-side contour plots illustrating gradient descent paths.\n\n**Left Panel**\n*   **Title:** \"Learning rate $\\eta = 0.1$\"\n*   **Axes:** The horizontal axis is labeled $w_1$ with tick marks from -3 to 3. The vertical axis is labeled $w_2$ with tick marks from -3 to 3.\n*   **Background:** Blue contour lines form concentric, vertically elongated ellipses centered near the origin.\n*   **Trajectory:** An orange line with small orange dots traces a path starting near the top right corner (approximately $w_1 = 2.5, w_2 = 2.5$). The path curves smoothly downward and to the left, following the contour lines toward the center.\n*   **Marker:** A red star marks the minimum point at approximately $w_1 = 0, w_2 = 0$. The orange path ends at this star.\n\n**Right Panel**\n*   **Title:** \"Learning rate $\\eta = 0.6$\"\n*   **Axes:** The horizontal axis is labeled $w_1$ with tick marks from -3 to 3. The vertical axis is labeled $w_2$ with tick marks from -3 to 3.\n*   **Background:** Identical blue contour lines forming concentric, vertically elongated ellipses centered near the origin.\n*   **Trajectory:** An orange line with small orange dots traces a zig-zagging path. It begins at the top right (approximately $w_1 = 2.6, w_2 = 2.4$), jumps across to near $w_1 = -2.1, w_2 = 1$, then back to the right near $w_1 = 1.65, w_2 = 0.4$, then left to near $w_1 = -1.35, w_2 = 0.15$, and finally oscillates back and forth along $w_2 \\approx 0$ with shrinking steps around the center.\n*   **Marker:** A red star marks the minimum point at approximately $w_1 = 0, w_2 = 0$. The orange path oscillates around this star.",
+    "reviewed": false
+  },
+  {
+    "label": "Figure 3.2.1",
+    "page": 16,
+    "section": "3.2 Fitting by Least Squares",
+    "caption": "Figure 3.2.1. A least-squares line fitted to 30 noisy observations. The dotted segments are residuals; the fitted line makes the sum of their squares as small as possible.",
+    "bbox": [
+      107.3,
+      50.0,
+      389.5,
+      247.3
+    ],
+    "inner_text": "Observations · 25 · Fit: ̂y = 1.91x + 3.43 · 20 · Target y · 15 · 10 · 5 · 0 · 2 · 4 · 6 · 8 · 10 · Feature x",
+    "description": "The figure is a two-dimensional scatter plot with a horizontal x-axis and a vertical y-axis.\n\n**Axes and Labels**\n- The horizontal axis is labeled \"Feature x\" at the bottom center. It has tick marks labeled 0, 2, 4, 6, 8, and 10.\n- The vertical axis is labeled \"Target y\" rotated vertically on the left side. It has tick marks labeled 5, 10, 15, 20, and 25.\n\n**Legend and Annotations**\n- In the upper left corner, there is a legend.\n- The first entry shows a blue dot next to the text \"Observations\".\n- The second entry shows an orange line segment next to the text \"Fit: ŷ = 1.91x + 3.43\".\n\n**Data Series**\n- **Observations:** There are approximately 30 blue circular dots scattered across the plot area. They generally follow an upward trend from left to right.\n    - Near x = 0, there are points around y = 4 and one near y = 6.\n    - Near x = 10, there is a point slightly above y = 25 and another near y = 24.\n- **Fit Line:** A solid orange line runs diagonally from the bottom left to the top right. It appears to start near y = 3.4 at x = 0 and ends near y = 22.5 at x = 10.\n\n**Residuals**\n- Faint, vertical dotted lines connect several of the blue observation dots to the orange fit line. These represent the residuals mentioned in the caption. They are visible at various x-values, such as near x = 2, x = 3, x = 5, x = 6, x = 8, x = 9, and x = 10.",
+    "reviewed": false
+  },
+  {
+    "label": "Figure 3.3.1",
+    "page": 17,
+    "section": "3.3 Flexibility, Underfitting and Overfitting",
+    "caption": "Figure 3.3.1. Polynomial regression of increasing degree. The dashed curve is the true underlying pattern.",
+    "bbox": [
+      70.2,
+      102.5,
+      441.1,
+      253.1
+    ],
+    "inner_text": "Degree 1 (underfit) · Degree 3 (good fit) · Degree 12 (overfit) · 1 · 0 · y · −1 · 0.0 · 0.5 · 1.0 · 0.0 · 0.5 · 1.0 · 0.0 · 0.5 · 1.0 · x · x · x",
+    "description": "The image contains three side-by-side plots arranged horizontally, each showing the same set of blue data points and a grey dashed curve, but with different orange fitted curves.\n\n**Panel 1: Degree 1 (underfit)**\n- **Title:** \"Degree 1 (underfit)\" centered above the plot.\n- **X-axis:** Labeled \"x\" at the bottom. Range is 0.0 to 1.0 with tick marks at 0.0, 0.5, and 1.0.\n- **Y-axis:** Labeled \"y\" on the left. Visible tick marks are at -1, 0, and 1.\n- **Curves:**\n    - An orange solid straight line slopes downward from the top left to the bottom right.\n    - A grey dashed curve forms a smooth wave, rising to a peak near x=0.25 and falling to a trough near x=0.75.\n- **Data:** Blue dots are scattered around the grey dashed curve. The orange line cuts through the data but does not follow the wave shape of the grey dashed curve.\n\n**Panel 2: Degree 3 (good fit)**\n- **Title:** \"Degree 3 (good fit)\" centered above the plot.\n- **X-axis:** Labeled \"x\" at the bottom. Range is 0.0 to 1.0 with tick marks at 0.0, 0.5, and 1.0.\n- **Curves:**\n    - An orange solid curve follows a cubic shape, rising to a peak and falling to a trough, closely tracking the grey dashed curve.\n    - The grey dashed curve is visible in the background, matching the wave shape from the first panel.\n- **Data:** The same blue dots are present. The orange curve passes through the cluster of points and aligns closely with the grey dashed curve.\n\n**Panel 3: Degree 12 (overfit)**\n- **Title:** \"Degree 12 (overfit)\" centered above the plot.\n- **X-axis:** Labeled \"x\" at the bottom. Range is 0.0 to 1.0 with tick marks at 0.0, 0.5, and 1.0.\n- **Curves:**\n    - An orange solid line oscillates wildly with sharp, high-frequency peaks and valleys. It attempts to pass near individual blue dots. Near x=0.0 it shoots off the top edge of the plot area; between about x=0.7 and x=0.9 it plunges off the bottom edge twice, and near x=1.0 it shoots off the top edge again.\n    - The grey dashed curve is visible in the background, maintaining the same smooth wave shape as the other panels.\n- **Data:** The same blue dots are present. The orange line weaves around the points, deviating significantly from the smooth grey dashed curve.\n\n**Shared Elements:**\n- All three panels display the same blue scatter points.\n- All three panels display the same grey dashed curve in the background.\n- The text labels \"0.0\", \"0.5\", and \"1.0\" appear on the x-axis of all three plots.\n- The text labels \"-1\", \"0\", and \"1\" appear on the y-axis of the first plot.",
+    "reviewed": false
+  },
+  {
+    "label": "Figure 3.4.1",
+    "page": 18,
+    "section": "3.4 The Bias–Variance Trade-off",
+    "caption": "Figure 3.4.1. As complexity grows, bias falls and variance rises. Error on new data is lowest in between.",
+    "bbox": [
+      119.4,
+      50.0,
+      377.4,
+      209.8
+    ],
+    "inner_text": "1.4 · Bias2 · 1.2 · Variance · sweet spot · Expected test error · 1.0 · Irreducible noise · 0.8 · Error · 0.6 · 0.4 · 0.2 · 0.0 · Model complexity →",
+    "description": "The figure is a line chart plotting Error against Model complexity.\n\n**Axes**\n-   **Y-axis:** Labeled \"Error\". The scale ranges from 0.0 to 1.4 with tick marks at intervals of 0.2 (0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4).\n-   **X-axis:** Labeled \"Model complexity →\". There are no numeric tick labels on this axis.\n\n**Legend Entries**\n-   Blue solid line: Bias²\n-   Orange solid line: Variance\n-   Red solid line: Expected test error\n-   Grey dotted line: Irreducible noise\n\n**Curves and Series**\n-   **Bias² (Blue):** Starts on the left at approximately y = 1.25. It decreases steadily as model complexity increases, flattening to approximately y = 0.05 on the far right.\n-   **Variance (Orange):** Starts on the left near y = 0.0. It increases steadily as model complexity increases, reaching approximately y = 1.15 on the far right.\n-   **Expected test error (Red):** Starts on the left at approximately y = 1.35. It curves downward to a minimum value of approximately y = 0.7, then curves upward again to approximately y = 1.25 on the far right.\n-   **Irreducible noise (Grey dotted):** A horizontal line constant at approximately y = 0.08 across the entire width of the chart.\n\n**Annotations and Markings**\n-   **Vertical dashed line:** A black dashed vertical line runs through the chart. It is positioned where the blue and orange curves intersect.\n-   **Intersection:** The blue curve (Bias²) and the orange curve (Variance) cross each other at a y-value of approximately 0.3. This crossing point aligns with the vertical dashed line.\n-   **Text annotation:** The text \"sweet spot\" appears in the upper middle area of the chart, near the top of the vertical dashed line and above the minimum of the red curve.",
+    "reviewed": false
+  },
+  {
+    "label": "Figure 4.1.1",
+    "page": 21,
+    "section": "4.1 Logistic Regression",
+    "caption": "Figure 4.1.1. Left: the sigmoid function. Right: probability of class 1 predicted by logistic regression on two groups of points; the black line is the decision boundary at probability one half.",
+    "bbox": [
+      70.2,
+      50.0,
+      441.0,
+      218.5
+    ],
+    "inner_text": "Sigmoid σ(z) = 1/(1 + e−z) · Logistic regression: P(y = 1 ∣x) · 1.0 · 4 · 0.90 · 0.8 · 0.75 · 2 · 0.60 · 0.6 · 0 · x2 · 0.45 · 0.4 · 0.30 · −2 · 0.2 · 0.15 · −4 · 0.0 · 0.00 · −5 · 0 · 5 · −4 · −2 · 0 · 2 · 4 · z · x1",
+    "description": "The image contains two side-by-side plots.\n\n**Left Plot: Sigmoid Function**\n- **Title:** \"Sigmoid $\\sigma(z) = 1/(1 + e^{-z})$\"\n- **X-axis:** Labeled \"$z$\". Visible tick marks are at -5, 0, and 5. The curve spans roughly z = -8 to z = 8.\n- **Y-axis:** Visible tick marks range from 0.0 to 1.0 in increments of 0.2 (0.0, 0.2, 0.4, 0.6, 0.8, 1.0).\n- **Curve:** A solid blue S-shaped curve.\n    - On the far left, the curve is flat near y = 0.0.\n    - It rises steeply through the center.\n    - On the far right, it flattens near y = 1.0.\n- **Annotations:** There are gray dotted lines intersecting at the point where $z = 0$ and the curve value is 0.5. A vertical dotted line at z = 0 spans the full height of the plot, and a horizontal dotted line at 0.5 spans its full width; the curve passes through their crossing.\n\n**Right Plot: Logistic Regression**\n- **Title:** \"Logistic regression: $P(y = 1 \\mid \\mathbf{x})$\"\n- **X-axis:** Labeled \"$x_1$\". Tick marks are at -4, -2, 0, 2, 4.\n- **Y-axis:** Labeled \"$x_2$\". Tick marks are at -4, -2, 0, 2, 4.\n- **Background:** A colored heatmap region filling the square plot area. The colors transition from blue in the bottom-left corner to red in the top-right corner.\n- **Colorbar:** Located on the far right edge. It shows a gradient from blue to red. Tick labels visible are 0.00, 0.15, 0.30, 0.45, 0.60, 0.75, 0.90.\n- **Scatter Points:**\n    - Blue circular dots are clustered primarily in the bottom-left quadrant (negative $x_1$, negative $x_2$).\n    - Red circular dots are clustered primarily in the top-right quadrant (positive $x_1$, positive $x_2$).\n- **Decision Boundary:** A thick solid black line runs diagonally from the top-left area towards the bottom-right area, separating the blue and red point clusters. It passes near the origin (0,0).",
+    "reviewed": false
+  },
+  {
+    "label": "Figure 5.2.1",
+    "page": 25,
+    "section": "5.2 Cross-Validation",
+    "caption": "Figure 5.2.1. Five-fold cross-validation. Every example is used for validation exactly once.",
+    "bbox": [
+      100.8,
+      53.3,
+      410.4,
+      166.4
+    ],
+    "inner_text": "training fold · validation fold · Round 1 · score 1 · Round 2 · score 2 · Round 3 · score 3 · score 4 · Round 4 · Round 5 · score 5 · Cross-validation score = average of the five scores",
+    "description": "The figure displays a diagram illustrating five-fold cross-validation.\n\nAt the top, there is a legend with two entries: a light blue square labeled \"training fold\" and an orange square labeled \"validation fold.\"\n\nBelow the legend is a grid consisting of five horizontal rows, each divided into five equal rectangular blocks.\n\n- **Round 1:** The first block on the left is orange (validation fold). The remaining four blocks to the right are light blue (training fold). To the far right of this row is the label \"score 1.\"\n- **Round 2:** The first block is light blue. The second block is orange. The remaining three blocks are light blue. To the far right is the label \"score 2.\"\n- **Round 3:** The first two blocks are light blue. The third block is orange. The remaining two blocks are light blue. To the far right is the label \"score 3.\"\n- **Round 4:** The first three blocks are light blue. The fourth block is orange. The last block is light blue. To the far right is the label \"score 4.\"\n- **Round 5:** The first four blocks are light blue. The fifth block on the far right is orange. To the far right is the label \"score 5.\"\n\nOn the left side of the grid, the rows are labeled vertically from top to bottom as \"Round 1,\" \"Round 2,\" \"Round 3,\" \"Round 4,\" and \"Round 5.\"\n\nAt the bottom center of the figure, there is a text annotation that reads: \"Cross-validation score = average of the five scores.\"",
+    "reviewed": false
+  },
+  {
+    "label": "Figure 5.3.1",
+    "page": 27,
+    "section": "5.3 Measuring Classification Performance",
+    "caption": "Figure 5.3.1. ROC curves for two classifiers on the same test data.",
+    "bbox": [
+      150.8,
+      50.0,
+      360.4,
+      231.9
+    ],
+    "inner_text": "1.0 · 0.8 · True positive rate · 0.6 · 0.4 · 0.2 · Logistic regression (AUC=0.86) · k-NN (k=15) (AUC=0.95) · Random guess · 0.0 · 0.0 · 0.2 · 0.4 · 0.6 · 0.8 · 1.0 · False positive rate",
+    "description": "The figure is a line chart plotting True positive rate against False positive rate.\n\n**Axes**\n- The vertical y-axis is labeled \"True positive rate\" and ranges from 0.0 to 1.0, with tick marks at intervals of 0.2.\n- The horizontal x-axis is labeled \"False positive rate\" and ranges from 0.0 to 1.0, with tick marks at intervals of 0.2.\n\n**Legend and Series**\nThe legend identifies three series:\n1.  A solid blue line labeled \"Logistic regression (AUC=0.86)\".\n2.  A solid orange line labeled \"k-NN (k=15) (AUC=0.95)\".\n3.  A dashed grey line labeled \"Random guess\".\n\n**Curves and Lines**\n- The dashed grey line (\"Random guess\") is a straight diagonal line starting at the origin (0.0, 0.0) and ending at the top right corner (1.0, 1.0).\n- The solid orange line (\"k-NN\") starts at the origin, rises very steeply near the y-axis, and curves toward the top right corner, staying consistently above the blue line for almost the entire range. It approaches a True positive rate of 1.0 as the False positive rate approaches 1.0.\n- The solid blue line (\"Logistic regression\") starts at the origin, rises more gradually than the orange line with a jagged, step-like appearance, and stays below the orange line. It also ends at the top right corner (1.0, 1.0).",
+    "reviewed": false
+  },
+  {
+    "label": "Figure 5.5.1",
+    "page": 27,
+    "section": "5.5 Diagnosing Problems",
+    "caption": "Figure 5.5.1. Training and validation loss during training. The widening gap after the dashed line signals overfitting.",
+    "bbox": [
+      130.6,
+      456.8,
+      380.6,
+      618.8
+    ],
+    "inner_text": "Training loss · 1.2 · Validation loss · 1.0 · early stop · 0.8 · Loss · 0.6 · 0.4 · 0.2 · 0.0 · 0 · 20 · 40 · 60 · 80 · 100 · Epoch",
+    "description": "The figure is a line chart plotting Loss against Epoch.\n\n**Axes**\n- The horizontal axis is labeled \"Epoch\" and ranges from 0 to 100, with major tick marks at 0, 20, 40, 60, 80, and 100.\n- The vertical axis is labeled \"Loss\" and ranges from 0.0 to 1.2, with major tick marks at intervals of 0.2 (0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2).\n\n**Legend**\n- A blue line represents \"Training loss\".\n- An orange line represents \"Validation loss\".\n\n**Curves**\n- Both curves begin near the top left of the chart at Epoch 0. The orange line starts slightly higher than the blue line: orange near 1.26, blue just below 1.2.\n- The blue \"Training loss\" curve decreases steadily and monotonically across the entire range, ending near 0.05 at Epoch 100.\n- The orange \"Validation loss\" curve decreases until it reaches its minimum of about 0.17 near Epoch 75, after which it rises slightly to about 0.19 at Epoch 100, so the gap to the training loss widens.\n- Throughout the chart after the initial epochs, the blue line remains below the orange line.\n\n**Annotations**\n- A vertical dashed line is drawn at approximately Epoch 76, at the minimum of the validation loss.\n- To the right of this dashed line, the text \"early stop\" is written horizontally.",
+    "reviewed": false
+  },
+  {
+    "label": "Figure 6.1.1",
+    "page": 29,
+    "section": "6.1 k-Nearest Neighbours",
+    "caption": "Figure 6.1.1. Decision regions of k-NN on two interleaved crescents. One neighbour overfits; seventyfive oversmooth.",
+    "bbox": [
+      70.2,
+      492.8,
+      441.0,
+      624.5
+    ],
+    "inner_text": "k = 1 · k = 15 · k = 75",
+    "description": "The figure consists of three square plots arranged horizontally in a row. Each plot displays a scatter of points overlaid with colored background regions representing decision areas.\n\nAbove the left plot is the text label \"k = 1\". Above the middle plot is the text label \"k = 15\". Above the right plot is the text label \"k = 75\".\n\nInside each plot, there are two sets of scattered dots: blue dots and dark red dots. The blue dots are distributed primarily in an upper crescent shape, while the dark red dots are distributed primarily in a lower crescent shape, interleaved with the blue dots.\n\nThe background of each plot is divided into two regions: a light blue region and a light pink or salmon-colored region.\n\nIn the left plot labeled \"k = 1\", the boundary between the light blue and light pink regions is highly irregular and jagged. It wraps around individual data points and creates a few small, isolated pockets of color (for example, pink islands around single dark red dots inside the blue region), resulting in a complex, fragmented pattern.\n\nIn the middle plot labeled \"k = 15\", the boundary between the two background regions is smoother than in the first plot but still retains some local irregularities and small intrusions of one color into the other's territory.\n\nIn the right plot labeled \"k = 75\", the boundary between the light blue and light pink regions is very smooth and broad. The regions form large, sweeping areas with few small-scale variations, appearing much simpler than the other two plots.\n\nThere are no visible x-axis or y-axis labels, tick marks, or numerical ranges. There is no legend visible within the image area.",
+    "reviewed": false
+  },
+  {
+    "label": "Figure 7.1.1",
+    "page": 33,
+    "section": "7.1 Decision Trees",
+    "caption": "Figure 7.1.1. A two-level decision tree for loan approval. Every path from the root to a leaf is a readable rule.",
+    "bbox": [
+      130.7,
+      408.7,
+      380.5,
+      508.9
+    ],
+    "inner_text": "Income above 40k? · no · yes · Has guarantor? · Debt ratio above 0.45? · yes · yes · no · no · Approve · Reject · Reject · Approve",
+    "description": "The figure is a two-level decision tree for loan approval.\n\nRoot node: \"Income above 40k?\"\n\nFrom the root node, there are two branches:\n- The branch labeled \"no\" leads to the node \"Has guarantor?\"\n- The branch labeled \"yes\" leads to the node \"Debt ratio above 0.45?\"\n\nFrom the node \"Has guarantor?\", there are two branches:\n- The branch labeled \"yes\" leads to the leaf node \"Approve\"\n- The branch labeled \"no\" leads to the leaf node \"Reject\"\n\nFrom the node \"Debt ratio above 0.45?\", there are two branches:\n- The branch labeled \"yes\" leads to the leaf node \"Reject\"\n- The branch labeled \"no\" leads to the leaf node \"Approve\"\n\nThe leaf nodes are rectangular boxes with orange borders containing the outcomes \"Approve\" or \"Reject\". The internal decision nodes are rectangular boxes with blue borders containing questions.",
+    "reviewed": false
+  },
+  {
+    "label": "Figure 7.1.2",
+    "page": 34,
+    "section": "7.1 Decision Trees",
+    "caption": "Figure 7.1.2. Three impurity measures for a two-class group, as the proportion of one class varies.",
+    "bbox": [
+      133.5,
+      193.1,
+      363.3,
+      349.0
+    ],
+    "inner_text": "1.0 · 0.8 · 0.6 · Impurity · 0.4 · 0.2 · Entropy (bits) · Gini ×2 · Misclassification · 0.0 · 0.0 · 0.2 · 0.4 · 0.6 · 0.8 · 1.0 · Proportion of class 1, p",
+    "description": "The figure is a line chart displaying three impurity measures plotted against the proportion of class 1.\n\n**Axes**\n- The horizontal axis is labeled \"Proportion of class 1, p\" and ranges from 0.0 to 1.0, with tick marks at 0.0, 0.2, 0.4, 0.6, 0.8, and 1.0.\n- The vertical axis is labeled \"Impurity\" and ranges from 0.0 to 1.0, with tick marks at 0.0, 0.2, 0.4, 0.6, 0.8, and 1.0.\n\n**Legend**\nA legend inside the plot area identifies three series:\n- Blue line: \"Entropy (bits)\"\n- Orange line: \"Gini x2\"\n- Green line: \"Misclassification\"\n\n**Curves and Values**\n- **Entropy (bits) [Blue]:** This curve starts at the origin (0.0, 0.0). It rises in a concave arc to a peak value of 1.0 at x = 0.5. It then descends symmetrically back to 0.0 at x = 1.0.\n- **Gini x2 [Orange]:** This curve also starts at (0.0, 0.0) and ends at (1.0, 0.0). It follows a similar concave arc shape, peaking at 1.0 at x = 0.5. Throughout the range between 0 and 1, it lies slightly below the blue curve, meeting it only at the endpoints and the peak.\n- **Misclassification [Green]:** This curve starts at (0.0, 0.0) and rises linearly to a peak value of 0.5 at x = 0.5. It then descends linearly to 0.0 at x = 1.0, forming an inverted triangle shape.\n\n**Intersections and Key Points**\n- All three curves intersect at the point (0.0, 0.0).\n- All three curves intersect at the point (1.0, 0.0).\n- The blue and orange curves meet at their maximum point (0.5, 1.0).\n- The green curve reaches its maximum at (0.5, 0.5), which is exactly half the height of the other two curves at that x-value.",
+    "reviewed": false
+  },
+  {
+    "label": "Figure 7.3.1",
+    "page": 36,
+    "section": "7.3 Support Vector Machines",
+    "caption": "Figure 7.3.1. Left: a linear SVM with its margin (dashed) and support vectors (circled). Right: a kernel SVM drawing a curved boundary between two interleaved crescents.",
+    "bbox": [
+      63.0,
+      50.0,
+      433.9,
+      234.2
+    ],
+    "inner_text": "Maximum-margin hyperplane · RBF kernel boundary · 4 · 1.5 · 3 · 1.0 · 2 · 1 · 0.5 · 0 · x2 · 0.0 · −1 · −2 · −0.5 · −3 · −4 · −1.0 · −4 · −2 · 0 · 2 · 4 · −1 · 0 · 1 · 2 · x1 · x1",
+    "description": "The figure consists of two side-by-side scatter plots.\n\n**Left Panel: \"Maximum-margin hyperplane\"**\n*   **Title:** \"Maximum-margin hyperplane\"\n*   **Axes:** The horizontal axis is labeled \"$x_1$\" with tick marks at -4, -2, 0, 2, and 4. The vertical axis is labeled \"$x_2$\" with tick marks from -4 to 4 in increments of 1.\n*   **Data Points:** Blue dots are clustered primarily in the bottom-left area. Red dots are clustered primarily in the top-right area.\n*   **Lines:** A solid black diagonal line runs from the top-left to the bottom-right, separating the two classes. Two dashed gray lines run parallel to the solid line, one above and one below, marking the margin boundaries.\n*   **Annotations:** Three black circles highlight specific data points near the boundary (support vectors).\n    *   One circle surrounds a red point near coordinates (0, 1).\n    *   One circle surrounds a blue point near coordinates (-1, -0.3).\n    *   One circle surrounds a red point near coordinates (1, 0).\n\n**Right Panel: \"RBF kernel boundary\"**\n*   **Title:** \"RBF kernel boundary\"\n*   **Axes:** The horizontal axis is labeled \"$x_1$\" with tick marks at -1, 0, 1, and 2. The vertical axis has tick marks from -1.0 to 1.5 in increments of 0.5.\n*   **Regions:** The background is shaded in two colors: light blue covering the left and top portions, and light pink covering the right and bottom portions.\n*   **Boundary:** A thick black curved line separates the blue and pink regions. It starts at the bottom edge near x1=-0.25, curves upward to a peak near x1=0 (height about 0.65), dips down into a valley near x1=1.0 (height about -0.15), and rises sharply to the top edge near x1=1.25.\n*   **Data Points:** Blue dots are scattered mostly within the blue region. Red dots are scattered mostly within the pink region. The points form two interleaved crescent shapes.\n\n**Text Labels Found in the Figure:**\n*   \"Maximum-margin hyperplane\"\n*   \"RBF kernel boundary\"\n*   Axis labels: \"$x_2$\", \"$x_1$\"\n*   Numeric tick labels visible include: 4, 3, 2, 1, 0, -1, -2, -3, -4, 1.5, 1.0, 0.5, 0.0, -0.5, -1.0.",
+    "reviewed": false
+  },
+  {
+    "label": "Figure 8.1.1",
+    "page": 39,
+    "section": "8.1 From Neurons to Networks",
+    "caption": "Figure 8.1.1. A fully connected network with three inputs, two hidden layers of four units, and two outputs. Every arrow carries its own learned weight—46 parameters in all, including biases.",
+    "bbox": [
+      141.0,
+      53.1,
+      370.2,
+      184.9
+    ],
+    "inner_text": "Input · Output · Hidden 1 · Hidden 2",
+    "description": "The figure displays a neural network diagram organized into four vertical columns of nodes. Above the columns are text labels: \"Input\" in blue, \"Hidden 1\" in blue, \"Hidden 2\" in blue, and \"Output\" in orange.\n\n**Nodes**\n-   **Input Layer:** There are 3 light blue circles with dark blue outlines arranged vertically on the far left.\n-   **Hidden 1 Layer:** There are 4 light blue circles with dark blue outlines arranged vertically in the second column.\n-   **Hidden 2 Layer:** There are 4 light blue circles with dark blue outlines arranged vertically in the third column.\n-   **Output Layer:** There are 2 light orange circles with dark orange outlines arranged vertically on the far right.\n\n**Edges**\n-   **Input to Hidden 1:** Grey arrows connect every node in the Input layer to every node in the Hidden 1 layer. Each of the 3 input nodes has 4 outgoing arrows pointing to the 4 nodes in Hidden 1.\n-   **Hidden 1 to Hidden 2:** Grey arrows connect every node in the Hidden 1 layer to every node in the Hidden 2 layer. Each of the 4 nodes in Hidden 1 has 4 outgoing arrows pointing to the 4 nodes in Hidden 2.\n-   **Hidden 2 to Output:** Grey arrows connect every node in the Hidden 2 layer to every node in the Output layer. Each of the 4 nodes in Hidden 2 has 2 outgoing arrows pointing to the 2 nodes in the Output layer.\n\nAll arrows point from left to right, indicating the flow of data from input to output.",
+    "reviewed": false
+  },
+  {
+    "label": "Figure 8.2.1",
+    "page": 39,
+    "section": "8.2 Activation Functions",
+    "caption": "Figure 8.2.1. Common activation functions.",
+    "bbox": [
+      126.6,
+      434.8,
+      384.6,
+      611.4
+    ],
+    "inner_text": "3 · Sigmoid · tanh · 2 · ReLU · Leaky ReLU · 1 · 0 · −1 · −4 · −3 · −2 · −1 · 0 · 1 · 2 · 3 · 4 · z",
+    "description": "The figure displays a plot of four activation functions against a horizontal axis labeled 'z' ranging from -4 to 4. The vertical axis has tick marks at -1, 0, 1, 2, and 3. A vertical grey line is drawn at z=0 and a horizontal grey line at y=0.\n\nA legend in the top-left corner identifies four series:\n*   **Sigmoid**: A solid blue line.\n*   **tanh**: A solid orange line.\n*   **ReLU**: A solid green line.\n*   **Leaky ReLU**: A dashed purple line.\n\n**Curve details:**\n*   **Sigmoid (blue)**: The curve starts near y=0 at z=-4, rises gradually, crosses the vertical axis at y=0.5, and approaches y=1 as z increases to 4.\n*   **tanh (orange)**: The curve starts at y=-1 at z=-4, remains flat near -1 until about z=-2, rises through the origin (0,0), and approaches y=1 as z increases to 4.\n*   **ReLU (green)**: The line is flat at y=0 for all z values from -4 to 0. At z=0, it begins rising linearly.\n*   **Leaky ReLU (purple dashed)**: For z < 0, the line rises slowly from approximately y=-0.4 at z=-4 to the origin (0,0). For z > 0, it overlaps with the ReLU line, rising linearly.\n\n**Intersections and features:**\n*   The tanh, ReLU, and Leaky ReLU curves all intersect at the origin (0,0).\n*   The Sigmoid curve intersects the vertical axis at y=0.5.\n*   For z > 0, the ReLU and Leaky ReLU lines appear to follow the same diagonal path upwards, reaching y=3 at approximately z=3.\n*   The Sigmoid and tanh curves both flatten out near y=1 for large positive z values.",
+    "reviewed": false
+  },
+  {
+    "label": "Figure 9.1.1",
+    "page": 43,
+    "section": "9.1 Clustering",
+    "caption": "Figure 9.1.1. k-means with three clusters. Crosses mark the centroids after 1, 2 and 10 rounds; starting from a poor position, they quickly migrate to the true groups.",
+    "bbox": [
+      70.2,
+      436.8,
+      441.0,
+      571.7
+    ],
+    "inner_text": "After 1 iteration · After 2 iterations · After 10 iterations",
+    "description": "The image contains three scatter plots arranged side by side, each with a title above it. The titles read \"After 1 iteration\", \"After 2 iterations\", and \"After 10 iterations\" from left to right.\n\nEach plot displays data points as small colored dots grouped into three loose clusters. The clusters are colored grey, lime green, and teal. In every plot, the grey cluster is located at the top center, the lime green cluster is at the bottom left, and the teal cluster is at the bottom right.\n\nEach plot also contains large black \"X\" marks representing centroids.\n\n**Left plot (\"After 1 iteration\"):**\n- One black \"X\" is positioned within the grey cluster near the top.\n- One black \"X\" is positioned near the center of the plot, at the right edge of the lime green cluster.\n- One black \"X\" is positioned at the bottom right corner, outside the main teal cluster.\n- The plot is bounded by L-shaped axis lines on the left and bottom, but there are no axis labels, tick marks, or numerical ranges visible.\n\n**Middle plot (\"After 2 iterations\"):**\n- One black \"X\" is positioned within the grey cluster near the top.\n- One black \"X\" is positioned within the lime green cluster, toward its right side.\n- One black \"X\" is positioned within the teal cluster at the bottom right.\n- The plot is bounded by L-shaped axis lines on the left and bottom, with no labels or numbers.\n\n**Right plot (\"After 10 iterations\"):**\n- One black \"X\" is positioned within the grey cluster near the top.\n- One black \"X\" is positioned near the center of the lime green cluster at the bottom left.\n- One black \"X\" is positioned near the center of the teal cluster at the bottom right.\n- The plot is bounded by L-shaped axis lines on the left and bottom, with no labels or numbers.\n\nThere are no legend entries, curve names, or numerical values annotated on the figure.",
+    "reviewed": false
+  },
+  {
+    "label": "Figure 9.3.1",
+    "page": 45,
+    "section": "9.3 Dimensionality Reduction",
+    "caption": "Figure 9.3.1. Left: the two principal directions of correlated two-dimensional data. Right: explained variance for small images of handwritten digits; about 20 of the 64 components retain 90% of the variation.",
+    "bbox": [
+      70.2,
+      237.6,
+      441.1,
+      417.9
+    ],
+    "inner_text": "Scree plot (8×8 digit images) · Principal directions · 1.0 · 4 · Explained variance ratio · 0.8 · 2 · 0.6 · x2 · 0 · PC2 · 0.4 · −2 · PC1 · 0.2 · Cumulative · Individual · 0.0 · −4 · −2 · 0 · 2 · 4 · 6 · 0 · 10 · 20 · 30 · 40 · 50 · 60 · x1 · Component",
+    "description": "The image contains two side-by-side plots.\n\n**Left Plot: Principal directions**\n*   **Title:** \"Principal directions\" is centered at the top.\n*   **Axes:**\n    *   The horizontal axis is labeled \"x1\" with tick marks at -4, -2, 0, 2, 4, and 6.\n    *   The vertical axis is labeled \"x2\" with tick marks at -2, 0, 2, and 4.\n*   **Data:** A cloud of blue scatter points is distributed diagonally from the bottom-left to the top-right, indicating positive correlation.\n*   **Vectors:** Two arrows originate near the center of the data cloud (around x1=0, x2=0).\n    *   A long red arrow points toward the bottom-left, along the long axis of the cloud. The label \"PC1\" in red text is positioned near the arrowhead.\n    *   A much shorter orange arrow points toward the bottom-right, perpendicular to PC1. The label \"PC2\" in orange text is positioned near the arrowhead.\n\n**Right Plot: Scree plot (8×8 digit images)**\n*   **Title:** \"Scree plot (8×8 digit images)\" is centered at the top.\n*   **Axes:**\n    *   The vertical axis is labeled \"Explained variance ratio\" with tick marks at 0.0, 0.2, 0.4, 0.6, 0.8, and 1.0.\n    *   The horizontal axis is labeled \"Component\" with tick marks at 0, 10, 20, 30, 40, 50, and 60.\n*   **Series:**\n    *   An orange solid line represents the \"Cumulative\" explained variance ratio. It starts at about 0.15 at the first component, rises steeply, and gradually plateaus near 1.0 as the component number increases.\n    *   Blue vertical bars represent the \"Individual\" explained variance ratio. The bars are tallest at the first component and decrease rapidly in height as the component number increases, becoming very small after component 10.\n*   **Legend:** Located in the bottom right area of the plot. It lists \"Cumulative\" next to an orange line segment and \"Individual\" next to a blue bar segment.\n*   **Annotations:**\n    *   A horizontal dotted gray line runs across the plot at a y-value of approximately 0.9.\n    *   The orange cumulative curve intersects this dotted line at an x-value of approximately 20.",
+    "reviewed": false
+  }
+]
