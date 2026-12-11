@@ -14,6 +14,50 @@ The figure descriptions are saved in `data/figures.json`, so running the app nee
 
 How the pieces fit together is in [ARCHITECTURE.md](ARCHITECTURE.md). Test results are in [TEST_REPORT.md](TEST_REPORT.md), and how AI was used is in [AI_USAGE.md](AI_USAGE.md).
 
+## How it works
+
+```mermaid
+flowchart LR
+    subgraph ingest["Once, at ingest"]
+        PDF["Machine_Learning_Essentials.pdf"] --> EX["Extract with PyMuPDF<br/>text · 15 tables · 18 figures · equations"]
+        FIG["data/figures.json<br/>saved figure descriptions"] --> CH
+        EX --> CH["Chunk<br/>1 per table, figure, definition,<br/>worked example, equation;<br/>prose ≤ 400 tokens, one page"]
+        CH --> EMB["Embed<br/>nemotron-3.5-embed-8b"]
+        EMB --> DB[("Postgres + pgvector<br/>197 chunks")]
+    end
+    subgraph ask["Every question"]
+        Q["POST /ask"] --> S["Hybrid search<br/>vector + full-text, top 6"]
+        DB --> S
+        S -->|best similarity below 0.30| IDK["I don't know<br/>(no LLM call)"]
+        S --> LLM["LLM: nemotron-3.5-super-vl<br/>JSON header + answer"]
+        LLM -->|answerable = false| IDK
+        LLM --> CALC["Python evaluates any formula<br/>and shows the working"]
+        CALC --> A["answer + sources<br/>(section, page, type, label)"]
+    end
+```
+
+The full diagram, with every step and file, is in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## Screenshots
+
+Taken from the homelab deployment.
+
+**Table question.** The answer comes from Table A.1.1, and the table is shown under it:
+
+![Table question: which algorithms are slow to scale to big data](docs/screenshots/table.png)
+
+**Figure question.** The model follows the loan decision tree in Figure 7.1.1 branch by branch:
+
+![Figure question: loan decision tree](docs/screenshots/figure.png)
+
+**Calculation.** The LLM picks the book's formula; Python does the arithmetic and shows the working:
+
+![Calculation question: house price](docs/screenshots/calculation.png)
+
+**Not in the book.** The question is refused before any LLM call:
+
+![Question not in the book](docs/screenshots/not-in-book.png)
+
 ## Prerequisites
 
 You need **one** of these two setups.
